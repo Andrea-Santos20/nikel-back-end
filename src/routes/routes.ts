@@ -6,6 +6,7 @@ import existUser from "../middleware/user-exist.middleware";
 import TransactionController from "../controller/transaction.controller";
 import transactionCreate from "../middleware/transaction-create.middleware";
 import existTransaction from "../middleware/transaction-exist.middleware";
+import transactionUpdate from "../middleware/transaction-update.middleware ";
 import AuthController from "../controller/auth.controller";
 import auth from "../middleware/auth.middleware";
 
@@ -27,7 +28,7 @@ const controllerTransaction =  new TransactionController();
 router.get("/transactions", controllerTransaction.index);
 router.get("/transactions/:id", existTransaction, controllerTransaction.show);
 router.post("/transactions", transactionCreate, controllerTransaction.create);
-router.put("/transactions/:id", transactionCreate, controllerTransaction.update);
-router.delete("/transactions/:id", transactionCreate, controllerTransaction.delete);
+router.put("/transactions/:id", [existTransaction, transactionUpdate], controllerTransaction.update);
+router.delete("/transactions/:id", existTransaction, controllerTransaction.delete);
 
 export default router;
